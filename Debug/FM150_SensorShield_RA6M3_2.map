@@ -1,0 +1,929 @@
+     VMA      LMA     Size Align Out     In      Symbol
+       0        0        0     1 RAM_START = 0x1ffe0000
+       0        0        0     1 RAM_LENGTH = 0x000a0000
+       0        0        0     1 FLASH_START = 0x00000440
+       0        0        0     1 FLASH_LENGTH = 0x001ffbc0
+       0        0        0     1 DATA_FLASH_START = 0x40100000
+       0        0        0     1 DATA_FLASH_LENGTH = 0x00010000
+       0        0        0     1 QSPI_FLASH_START = 0x60000000
+       0        0        0     1 QSPI_FLASH_LENGTH = 0x04000000
+       0        0        0     1 SDRAM_START = 0x90000000
+       0        0        0     1 SDRAM_LENGTH = 0x08000000
+       0        0        0     1 OPTION_SETTING_OFS0_START = 0x00000400
+       0        0        0     1 OPTION_SETTING_OFS0_LENGTH = 0x00000004
+       0        0        0     1 OPTION_SETTING_OFS1_START = 0x00000404
+       0        0        0     1 OPTION_SETTING_OFS1_LENGTH = 0x00000004
+       0        0        0     1 OPTION_SETTING_SECMPU_START = 0x00000408
+       0        0        0     1 OPTION_SETTING_SECMPU_LENGTH = 0x00000034
+       0        0        0     1 OPTION_SETTING_OSIS_START = 0x0100a150
+       0        0        0     1 OPTION_SETTING_OSIS_LENGTH = 0x00000010
+       0        0        0     1 FLASH_GAP_START = 0x00000000
+       0        0        0     1 FLASH_GAP_LENGTH = 0x00000400
+60000000 60000000        0     1 .qspi_flash.startof
+60000000 60000000        0     1         __ddsc_QSPI_FLASH_START = .
+90000000 90000000        0     1 .sdram.startof
+90000000 90000000        0     1         __ddsc_SDRAM_START = .
+90000000 90000000        0     1 __sdram_from_qspi_flash$$
+90000000 90000000        0     1         __sdram_from_qspi_flash$$Base = .
+90000000 90000000        0     1         __sdram_from_qspi_flash$$Load = LOADADDR(__sdram_from_qspi_flash$$)
+90000000 90000000        0     1         __sdram_from_qspi_flash$$Limit = .
+1ffe0000 1ffe0000        0     1 .ram.startof
+1ffe0000 1ffe0000        0     1         __ddsc_RAM_START = .
+1ffe0000 1ffe0000        0     1 __ram_dtc_vector$$
+1ffe0000 1ffe0000        0     1         __ram_dtc_vector$$Base = .
+1ffe0000 1ffe0000        0     1         __ram_dtc_vector$$Limit = .
+1ffe0000 1ffe0000        0     1 __ram_from_qspi_flash$$
+1ffe0000 1ffe0000        0     1         __ram_from_qspi_flash$$Base = .
+1ffe0000 1ffe0000        0     1         __ram_from_qspi_flash$$Load = LOADADDR(__ram_from_qspi_flash$$)
+1ffe0000 1ffe0000        0     1         __ram_from_qspi_flash$$Limit = .
+60000000 60000000        0     1 __qspi_flash_readonly$$
+60000000 60000000        0     1         __qspi_flash_readonly$$Base = .
+60000000 60000000        0     1         __qspi_flash_readonly$$Limit = .
+60000000 60000000        0     1 __qspi_flash_noinit$$
+60000000 60000000        0     1         __qspi_flash_noinit$$Base = .
+60000000 60000000        0     1         __qspi_flash_noinit$$Limit = .
+60000000 60000000        0     1 .qspi_flash.endof
+60000000 60000000        0     1         __ddsc_QSPI_FLASH_END = .
+40100000 40100000        0     1 .data_flash.startof
+40100000 40100000        0     1         __ddsc_DATA_FLASH_START = .
+90000000 90000000        0     1 __sdram_from_data_flash$$
+90000000 90000000        0     1         __sdram_from_data_flash$$Base = .
+90000000 90000000        0     1         __sdram_from_data_flash$$Load = LOADADDR(__sdram_from_data_flash$$)
+90000000 90000000        0     1         __sdram_from_data_flash$$Limit = .
+1ffe0000 1ffe0000        0     1 __ram_from_data_flash$$
+1ffe0000 1ffe0000        0     1         __ram_from_data_flash$$Base = .
+1ffe0000 1ffe0000        0     1         __ram_from_data_flash$$Load = LOADADDR(__ram_from_data_flash$$)
+1ffe0000 1ffe0000        0     1         __ram_from_data_flash$$Limit = .
+40100000 40100000        0     1 __data_flash_readonly$$
+40100000 40100000        0     1         __data_flash_readonly$$Base = .
+40100000 40100000        0     1         __data_flash_readonly$$Limit = .
+40100000 40100000        0     1 __data_flash_noinit$$
+40100000 40100000        0     1         __data_flash_noinit$$Base = .
+40100000 40100000        0     1         __data_flash_noinit$$Limit = .
+40100000 40100000        0     1 .data_flash.endof
+40100000 40100000        0     1         __ddsc_DATA_FLASH_END = .
+       0        0        0     1 .flash.startof
+       0        0        0     1         __ddsc_FLASH_START = .
+       0        0       58     4 __flash_vectors$$
+       0        0        0     1         __flash_vectors$$Base = .
+       0        0        0     1         _VECTORS = .
+       0        0       40     4         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o:(.fixed_vectors)
+       0        0       40     1                 __Vectors
+      40       40       18     4         ./ra_gen/vector_data.o:(.application_vectors)
+      40       40       18     1                 g_vector_table
+      58       58        0     1         __flash_vectors$$Limit = .
+      58       58       a4     4 __flash_readonly_gap$$
+      58       58        0     1         __flash_readonly_gap$$Base = .
+      58       58       10     4         ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o:(.rodata.g_init_info)
+      58       58       10     1                 g_init_info
+      68       68       24     4         ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o:(.rodata.zero_list)
+      68       68       24     1                 zero_list
+      8c       8c       70     4         ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o:(.rodata.copy_list)
+      8c       8c       70     1                 copy_list
+      fc       fc        0     1         __flash_readonly_gap$$Limit = .
+     440      440        0     1 __flash_noinit$$
+     440      440        0     1         __flash_noinit$$Base = .
+     440      440        0     1         __flash_noinit$$Limit = .
+90000000 90000000        0     1 __sdram_from_flash$$
+90000000 90000000        0     1         __sdram_from_flash$$Base = .
+90000000 90000000        0     1         __sdram_from_flash$$Load = LOADADDR(__sdram_from_flash$$)
+90000000 90000000        0     1         __sdram_from_flash$$Limit = .
+90000000 90000000        0     1 __sdram_noinit$$
+90000000 90000000        0     1         __sdram_noinit$$Base = .
+90000000 90000000        0     1         __sdram_noinit$$Limit = .
+90000000 90000000        0     1 __sdram_zero$$
+90000000 90000000        0     1         __sdram_zero$$Base = .
+90000000 90000000        0     1         __sdram_zero$$Limit = .
+90000000 90000000        0     1 .sdram.endof
+90000000 90000000        0     1         __ddsc_SDRAM_END = .
+1ffe0000      440       1a     2 __ram_from_flash$$
+1ffe0000      440        0     1         __ram_from_flash$$Base = .
+1ffe0000      440        0     1         __ram_from_flash$$Load = LOADADDR(__ram_from_flash$$)
+1ffe0000      440        2     2         ./src/hal_entry.o:(.data.currentTempF)
+1ffe0000      440        2     1                 currentTempF
+1ffe0002      442        2     2         ./src/hal_entry.o:(.data.currentHum)
+1ffe0002      442        2     1                 currentHum
+1ffe0004      444        3     1         ./src/hal_entry.o:(.data.spiCmdStartSingle)
+1ffe0004      444        3     1                 spiCmdStartSingle
+1ffe0007      447        7     1         ./src/hal_entry.o:(.data.spiCmdReadValue)
+1ffe0007      447        7     1                 spiCmdReadValue
+1ffe000e      44e        2     1         ./src/hal_entry.o:(.data.spiCmdGetBarometricPressure)
+1ffe000e      44e        2     1                 spiCmdGetBarometricPressure
+1ffe0010      450        1     1         ./src/hal_entry.o:(.data.i2c_event)
+1ffe0010      450        1     1                 i2c_event
+1ffe0012      452        2     2         ./Modules/Scheduler/Scheduler.o:(.data.ten_mS_Counter)
+1ffe0012      452        2     1                 ten_mS_Counter
+1ffe0014      454        2     2         ./Modules/Scheduler/Scheduler.o:(.data.twentyfive_mS_Counter)
+1ffe0014      454        2     1                 twentyfive_mS_Counter
+1ffe0016      456        2     2         ./Modules/Scheduler/Scheduler.o:(.data.hundred_mS_Counter)
+1ffe0016      456        2     1                 hundred_mS_Counter
+1ffe0018      458        2     2         ./Modules/Scheduler/Scheduler.o:(.data.one_S_Counter)
+1ffe0018      458        2     1                 one_S_Counter
+1ffe001a      45a        0     1         __ram_from_flash$$Limit = .
+1ffe0020 1ffe0020      418     8 __ram_noinit$$
+1ffe0020 1ffe0020        0     1         __ram_noinit$$Base = .
+1ffe0020 1ffe0020      400     8         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o:(.bss.g_main_stack)
+1ffe0020 1ffe0020      400     1                 g_main_stack
+1ffe0420 1ffe0420       18     4         ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o:(.ram_noinit)
+1ffe0420 1ffe0420       18     1                 g_clock_freq
+1ffe0438 1ffe0438        0     1         __ram_noinit$$Limit = .
+1ffe0438 1ffe0438      244     4 __ram_zero$$
+1ffe0438 1ffe0438        0     1         __ram_zero$$Base = .
+1ffe0438 1ffe0438        4     4         ./src/hal_entry.o:(.bss.status)
+1ffe0438 1ffe0438        4     1                 status
+1ffe043c 1ffe043c        4     4         ./src/hal_entry.o:(.bss.err)
+1ffe043c 1ffe043c        4     1                 err
+1ffe0440 1ffe0440        1     1         ./src/hal_entry.o:(.bss.i2cBusy)
+1ffe0440 1ffe0440        1     1                 i2cBusy
+1ffe0441 1ffe0441        1     1         ./src/hal_entry.o:(.bss.getTempHumState)
+1ffe0441 1ffe0441        1     1                 getTempHumState
+1ffe0442 1ffe0442        7     1         ./src/hal_entry.o:(.bss.spiReadSensorData)
+1ffe0442 1ffe0442        7     1                 spiReadSensorData
+1ffe044c 1ffe044c       24     4         ./src/hal_entry.o:(.bss.dlhr_spi0_cfg)
+1ffe044c 1ffe044c       24     1                 dlhr_spi0_cfg
+1ffe0470 1ffe0470       24     4         ./src/hal_entry.o:(.bss.bar_spi0_cfg)
+1ffe0470 1ffe0470       24     1                 bar_spi0_cfg
+1ffe0494 1ffe0494       2c     4         ./src/hal_entry.o:(.bss.pressureSensor1)
+1ffe0494 1ffe0494       2c     1                 pressureSensor1
+1ffe04c0 1ffe04c0       2c     4         ./src/hal_entry.o:(.bss.pressureSensor2)
+1ffe04c0 1ffe04c0       2c     1                 pressureSensor2
+1ffe04ec 1ffe04ec       2c     4         ./src/hal_entry.o:(.bss.pressureSensor3)
+1ffe04ec 1ffe04ec       2c     1                 pressureSensor3
+1ffe0518 1ffe0518       28     4         ./src/hal_entry.o:(.bss.pressureSensorBarometer)
+1ffe0518 1ffe0518       28     1                 pressureSensorBarometer
+1ffe0540 1ffe0540       28     4         ./src/hal_entry.o:(.bss.temperatureSensor)
+1ffe0540 1ffe0540       28     1                 temperatureSensor
+1ffe0568 1ffe0568       28     4         ./src/hal_entry.o:(.bss.humiditySensor)
+1ffe0568 1ffe0568       28     1                 humiditySensor
+1ffe0590 1ffe0590        6     1         ./src/hal_entry.o:(.bss.sensorRegisters)
+1ffe0590 1ffe0590        6     1                 sensorRegisters
+1ffe0596 1ffe0596        2     2         ./src/hal_entry.o:(.bss.bar_convert)
+1ffe0596 1ffe0596        2     1                 bar_convert
+1ffe0598 1ffe0598        8     4         ./ra_gen/common_data.o:(.bss.g_ioport_ctrl)
+1ffe0598 1ffe0598        8     1                 g_ioport_ctrl
+1ffe05a0 1ffe05a0       30     4         ./ra_gen/hal_data.o:(.bss.g_spi0_ctrl)
+1ffe05a0 1ffe05a0       30     1                 g_spi0_ctrl
+1ffe05d0 1ffe05d0       40     4         ./ra_gen/hal_data.o:(.bss.g_i2c0_ctrl)
+1ffe05d0 1ffe05d0       40     1                 g_i2c0_ctrl
+1ffe0610 1ffe0610        4     4         ./ra/fsp/src/r_spi/r_spi.o:(.bss.r_spi_write_read_common.dummy_rx)
+1ffe0610 1ffe0610        4     1                 r_spi_write_read_common.dummy_rx
+1ffe0614 1ffe0614        4     4         ./ra/fsp/src/r_spi/r_spi.o:(.bss.r_spi_write_read_common.dummy_tx)
+1ffe0614 1ffe0614        4     1                 r_spi_write_read_common.dummy_tx
+1ffe0618 1ffe0618       34     4         ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o:(.bss.g_bsp_group_irq_sources)
+1ffe0618 1ffe0618       34     1                 g_bsp_group_irq_sources
+1ffe064c 1ffe064c        4     4         ./ra/fsp/src/bsp/mcu/all/bsp_io.o:(.bss.g_protect_pfswe_counter)
+1ffe064c 1ffe064c        4     1                 g_protect_pfswe_counter
+1ffe0650 1ffe0650       18     4         ./ra/fsp/src/bsp/mcu/all/bsp_irq.o:(.bss.gp_renesas_isr_context)
+1ffe0650 1ffe0650       18     1                 gp_renesas_isr_context
+1ffe0668 1ffe0668        8     2         ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o:(.bss.g_protect_counters)
+1ffe0668 1ffe0668        8     1                 g_protect_counters
+1ffe0670 1ffe0670        4     4         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o:(.bss.SystemCoreClock)
+1ffe0670 1ffe0670        4     1                 SystemCoreClock
+1ffe0674 1ffe0674        1     1         ./Modules/Scheduler/Scheduler.o:(.bss.ten_mS_Flag)
+1ffe0674 1ffe0674        1     1                 ten_mS_Flag
+1ffe0675 1ffe0675        1     1         ./Modules/Scheduler/Scheduler.o:(.bss.twentyfive_mS_Flag)
+1ffe0675 1ffe0675        1     1                 twentyfive_mS_Flag
+1ffe0676 1ffe0676        1     1         ./Modules/Scheduler/Scheduler.o:(.bss.hundred_mS_Flag)
+1ffe0676 1ffe0676        1     1                 hundred_mS_Flag
+1ffe0677 1ffe0677        1     1         ./Modules/Scheduler/Scheduler.o:(.bss.one_S_Flag)
+1ffe0677 1ffe0677        1     1                 one_S_Flag
+1ffe0678 1ffe0678        4     4         C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(libc_picolib_machine_arm_tls.c.o):(.bss.__tls)
+1ffe0678 1ffe0678        4     1                 __tls
+1ffe067c 1ffe067c        0     1         __ram_zero$$Limit = .
+1ffe067c 1ffe067c        0     1 __ram_tdata$$
+1ffe067c 1ffe067c        0     1         __ram_tdata$$Base = .
+1ffe067c 1ffe067c        0     1         __ram_tdata$$Load = LOADADDR(__ram_tdata$$)
+1ffe067c 1ffe067c        0     1         __ram_tdata$$Limit = .
+1ffe067c 1ffe067c        0     1 __ram_tbss$$
+1ffe067c 1ffe067c        0     1         __ram_tbss$$Base = .
+1ffe067c 1ffe067c        0     1         __ram_tbss$$Limit = .
+1ffe0680 1ffe0680        0     1 __ram_thread_stack$$
+1ffe0680 1ffe0680        0     1         __ram_thread_stack$$Base = .
+1ffe0680 1ffe0680        0     1         __ram_thread_stack$$Limit = .
+1ffe0800 1ffe0800        0     1 .ram.endof
+1ffe0800 1ffe0800        0     1         __ddsc_RAM_END = .
+     45c      45c     2202     4 __flash_readonly$$
+     45c      45c        0     1         __flash_readonly$$Base = .
+     45c      45c       1a     4         ./src/SensorFunctions.o:(.text.InitSensor)
+     45c      45c        0     1                 $t
+     45d      45d       1a     1                 InitSensor
+     478      478       1a     4         ./src/SensorFunctions.o:(.text.InitSensorInt32)
+     478      478        0     1                 $t
+     479      479       1a     1                 InitSensorInt32
+     494      494       1a     4         ./src/SensorFunctions.o:(.text.InitSeSensor)
+     494      494        0     1                 $t
+     495      495       1a     1                 InitSeSensor
+     4b0      4b0       42     4         ./src/SensorFunctions.o:(.text.AddSensorUint16Value)
+     4b0      4b0        0     1                 $t
+     4b1      4b1       42     1                 AddSensorUint16Value
+     4f4      4f4       4a     4         ./src/SensorFunctions.o:(.text.AddSensorInt16Value)
+     4f4      4f4        0     1                 $t
+     4f5      4f5       4a     1                 AddSensorInt16Value
+     540      540       46     4         ./src/SensorFunctions.o:(.text.AddSensorInt32Value)
+     540      540        0     1                 $t
+     541      541       46     1                 AddSensorInt32Value
+     588      588      59c     4         ./src/hal_entry.o:(.text.hal_entry)
+     588      588        0     1                 $t
+     589      589      59c     1                 hal_entry
+     72e      72e        0     1                 $d
+     736      736        0     1                 $t
+     b24      b24       1a     4         ./src/hal_entry.o:(.text.R_BSP_WarmStart)
+     b24      b24        0     1                 $t
+     b25      b25       1a     1                 R_BSP_WarmStart
+     b40      b40        2     4         ./src/hal_entry.o:(.text.spi_callback)
+     b40      b40        0     1                 $t
+     b41      b41        2     1                 spi_callback
+     b44      b44       24     4         ./src/hal_entry.o:(.text.sci_i2c_master_callback)
+     b44      b44        0     1                 $t
+     b45      b45       24     1                 sci_i2c_master_callback
+     b68      b68        a     4         ./ra_gen/main.o:(.text.main)
+     b68      b68        0     1                 $t
+     b69      b69        a     1                 main
+     b74      b74       a0     4         ./ra/fsp/src/r_spi/r_spi.o:(.text.R_SPI_Open)
+     b74      b74        0     1                 $t
+     b75      b75       a0     1                 R_SPI_Open
+     c14      c14       16     4         ./ra/fsp/src/r_spi/r_spi.o:(.text.R_SPI_Write)
+     c14      c14        0     1                 $t
+     c15      c15       16     1                 R_SPI_Write
+     c2c      c2c       16     4         ./ra/fsp/src/r_spi/r_spi.o:(.text.R_SPI_WriteRead)
+     c2c      c2c        0     1                 $t
+     c2d      c2d       16     1                 R_SPI_WriteRead
+     c44      c44       d8     4         ./ra/fsp/src/r_spi/r_spi.o:(.text.R_SPI_Close)
+     c44      c44        0     1                 $t
+     c45      c45       d8     1                 R_SPI_Close
+     d1c      d1c       72     4         ./ra/fsp/src/r_spi/r_spi.o:(.text.r_spi_transfer_config)
+     d1c      d1c        0     1                 $t
+     d1d      d1d       72     1                 r_spi_transfer_config
+     d90      d90      13c     4         ./ra/fsp/src/r_spi/r_spi.o:(.text.r_spi_hw_config)
+     d90      d90        0     1                 $t
+     d91      d91      13c     1                 r_spi_hw_config
+     ecc      ecc       f8     4         ./ra/fsp/src/r_spi/r_spi.o:(.text.r_spi_nvic_config)
+     ecc      ecc        0     1                 $t
+     ecd      ecd       f8     1                 r_spi_nvic_config
+     fc4      fc4      240     4         ./ra/fsp/src/r_spi/r_spi.o:(.text.r_spi_write_read_common)
+     fc4      fc4        0     1                 $t
+     fc5      fc5      240     1                 r_spi_write_read_common
+    1204     1204       92     4         ./ra/fsp/src/r_spi/r_spi.o:(.text.spi_rxi_isr)
+    1204     1204        0     1                 $t
+    1205     1205       92     1                 spi_rxi_isr
+    1298     1298       e2     4         ./ra/fsp/src/r_spi/r_spi.o:(.text.spi_txi_isr)
+    1298     1298        0     1                 $t
+    1299     1299       e2     1                 spi_txi_isr
+    137c     137c       f4     4         ./ra/fsp/src/r_spi/r_spi.o:(.text.spi_tei_isr)
+    137c     137c        0     1                 $t
+    137d     137d       f4     1                 spi_tei_isr
+    1470     1470      158     4         ./ra/fsp/src/r_spi/r_spi.o:(.text.spi_eri_isr)
+    1470     1470        0     1                 $t
+    1471     1471      158     1                 spi_eri_isr
+    15c8     15c8       46     4         ./ra/fsp/src/r_spi/r_spi.o:(.text.r_spi_bit_width_config)
+    15c8     15c8        0     1                 $t
+    15c9     15c9       46     1                 r_spi_bit_width_config
+    1610     1610      15a     4         ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o:(.text.R_SCI_I2C_Open)
+    1610     1610        0     1                 $t
+    1611     1611      15a     1                 R_SCI_I2C_Open
+    176c     176c       98     4         ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o:(.text.R_SCI_I2C_Read)
+    176c     176c        0     1                 $t
+    176d     176d       98     1                 R_SCI_I2C_Read
+    1804     1804       96     4         ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o:(.text.R_SCI_I2C_Write)
+    1804     1804        0     1                 $t
+    1805     1805       96     1                 R_SCI_I2C_Write
+    189c     189c      12a     4         ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o:(.text.sci_i2c_txi_isr)
+    189c     189c        0     1                 $t
+    189d     189d      12a     1                 sci_i2c_txi_isr
+    19c8     19c8      114     4         ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o:(.text.sci_i2c_tei_isr)
+    19c8     19c8        0     1                 $t
+    19c9     19c9      114     1                 sci_i2c_tei_isr
+    1adc     1adc       16     4         ./ra/fsp/src/r_ioport/r_ioport.o:(.text.R_IOPORT_Open)
+    1adc     1adc        0     1                 $t
+    1add     1add       16     1                 R_IOPORT_Open
+    1af4     1af4       ca     4         ./ra/fsp/src/r_ioport/r_ioport.o:(.text.r_ioport_pins_config)
+    1af4     1af4        0     1                 $t
+    1af5     1af5       ca     1                 r_ioport_pins_config
+    1bc0     1bc0       d2     4         ./ra/fsp/src/r_ioport/r_ioport.o:(.text.bsp_vbatt_init)
+    1bc0     1bc0        0     1                 $t
+    1bc1     1bc1       d2     1                 bsp_vbatt_init
+    1c94     1c94       2c     4         ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o:(.text.SystemCoreClockUpdate)
+    1c94     1c94        0     1                 $t
+    1c95     1c95       2c     1                 SystemCoreClockUpdate
+    1cc0     1cc0      144     4         ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o:(.text.bsp_clock_init)
+    1cc0     1cc0        0     1                 $t
+    1cc1     1cc1      144     1                 bsp_clock_init
+    1e04     1e04        2     4         ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o:(.text.R_BSP_SubClockStabilizeWaitAfterReset)
+    1e04     1e04        0     1                 $t
+    1e05     1e05        2     1                 R_BSP_SubClockStabilizeWaitAfterReset
+    1e08     1e08       7a     4         ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o:(.text.R_BSP_Init_RTC)
+    1e08     1e08        0     1                 $t
+    1e09     1e09       7a     1                 R_BSP_Init_RTC
+    1e84     1e84       82     4         ./ra/fsp/src/bsp/mcu/all/bsp_delay.o:(.text.R_BSP_SoftwareDelay)
+    1e84     1e84        0     1                 $t
+    1e85     1e85       82     1                 R_BSP_SoftwareDelay
+    1f08     1f08        8     4         ./ra/fsp/src/bsp/mcu/all/bsp_delay.o:(.text.bsp_prv_software_delay_loop)
+    1f08     1f08        0     1                 sw_delay_loop
+    1f08     1f08        0     1                 $t
+    1f09     1f09        8     1                 bsp_prv_software_delay_loop
+    1f10     1f10       4c     4         ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o:(.text.NMI_Handler)
+    1f10     1f10        0     1                 $t
+    1f11     1f11       4c     1                 NMI_Handler
+    1f5c     1f5c       2a     4         ./ra/fsp/src/bsp/mcu/all/bsp_irq.o:(.text.bsp_irq_cfg)
+    1f5c     1f5c        0     1                 $t
+    1f5d     1f5d       2a     1                 bsp_irq_cfg
+    1f88     1f88       58     4         ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o:(.text.R_BSP_RegisterProtectEnable)
+    1f88     1f88        0     1                 $t
+    1f89     1f89       58     1                 R_BSP_RegisterProtectEnable
+    1fe0     1fe0       4e     4         ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o:(.text.R_BSP_RegisterProtectDisable)
+    1fe0     1fe0        0     1                 $t
+    1fe1     1fe1       4e     1                 R_BSP_RegisterProtectDisable
+    2030     2030        a     4         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o:(.text.Reset_Handler)
+    2030     2030        0     1                 $t
+    2031     2031        a     1                 Reset_Handler
+    203c     203c        4     4         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o:(.text.Default_Handler)
+    203c     203c        0     1                 $t
+    203d     203d        4     1                 Default_Handler
+    203d     203d        4     1                 HardFault_Handler
+    203d     203d        4     1                 MemManage_Handler
+    203d     203d        4     1                 BusFault_Handler
+    203d     203d        4     1                 UsageFault_Handler
+    203d     203d        4     1                 SecureFault_Handler
+    203d     203d        4     1                 SVC_Handler
+    203d     203d        4     1                 DebugMon_Handler
+    203d     203d        4     1                 PendSV_Handler
+    2040     2040      178     4         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o:(.text.SystemInit)
+    2040     2040        0     1                 $t
+    2041     2041      178     1                 SystemInit
+    21b8     21b8        2     4         ./ra/board/ra6m3_ek/board_init.o:(.text.bsp_init)
+    21b8     21b8        0     1                 $t
+    21b9     21b9        2     1                 bsp_init
+    21bc     21bc       8e     4         ./Modules/Scheduler/Scheduler.o:(.text.SysTick_Handler)
+    21bc     21bc        0     1                 $t
+    21bd     21bd       8e     1                 SysTick_Handler
+    224a     224a        8     2         C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(bzero.c.o):(.text.bzero)
+    224a     224a        0     1                 $t
+    224b     224b        8     1                 bzero
+    224b     224b        8     1                 __aeabi_memclr4
+    224b     224b        8     1                 __aeabi_memclr8
+    224b     224b        8     1                 __aeabi_memclr
+    2252     2252       12     2         C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(memcpy.c.o):(.text.memcpy)
+    2252     2252        0     1                 $t
+    2253     2253       12     1                 memcpy
+    2253     2253       12     1                 __aeabi_memcpy4
+    2253     2253       12     1                 __aeabi_memcpy8
+    2253     2253       12     1                 __aeabi_memcpy
+    2264     2264        e     2         C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(memset.c.o):(.text.memset)
+    2264     2264        0     1                 $t
+    2265     2265        e     1                 memset
+    2274     2274       28     4         C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(libc_picolib_inittls.c.o):(.text._init_tls)
+    2274     2274        0     1                 $t
+    2275     2275       28     1                 _init_tls
+    228c     228c        0     1                 $d
+    229c     229c       14     4         C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(libc_picolib_machine_arm_set_tls.c.o):(.text._set_tls)
+    229c     229c        0     1                 $t
+    229d     229d       14     1                 _set_tls
+    22a8     22a8        0     1                 $d
+    22b0     22b0        2     1         ./src/hal_entry.o:(.rodata.cmdRead)
+    22b0     22b0        2     1                 cmdRead
+    22b4     22b4       2c     4         ./src/hal_entry.o:(.rodata.initValues0Int32)
+    22b4     22b4       2c     1                 initValues0Int32
+    22e0     22e0       28     4         ./src/hal_entry.o:(.rodata.initValues0)
+    22e0     22e0       28     1                 initValues0
+    2308     2308       28     4         ./src/hal_entry.o:(.rodata.initSeValues0)
+    2308     2308       28     1                 initSeValues0
+    2330     2330        c     1         ./ra_gen/hal_data.o:(.rodata.g_spi0_ext_cfg)
+    2330     2330        c     1                 g_spi0_ext_cfg
+    233c     233c       24     4         ./ra_gen/hal_data.o:(.rodata.g_spi0_cfg)
+    233c     233c       24     1                 g_spi0_cfg
+    2360     2360        6     1         ./ra_gen/hal_data.o:(.rodata.g_i2c0_cfg_extend)
+    2360     2360        6     1                 g_i2c0_cfg_extend
+    2368     2368       28     4         ./ra_gen/hal_data.o:(.rodata.g_i2c0_cfg)
+    2368     2368       28     1                 g_i2c0_cfg
+    2390     2390      258     4         ./ra_gen/pin_data.o:(.rodata.g_bsp_pin_cfg_data)
+    2390     2390      258     1                 g_bsp_pin_cfg_data
+    25e8     25e8        c     4         ./ra_gen/pin_data.o:(.rodata.g_bsp_pin_cfg)
+    25e8     25e8        c     1                 g_bsp_pin_cfg
+    25f4     25f4        c     2         ./ra_gen/vector_data.o:(.rodata.g_interrupt_event_link_select)
+    25f4     25f4        c     1                 g_interrupt_event_link_select
+    2600     2600        6     2         ./ra/fsp/src/r_ioport/r_ioport.o:(.rodata.g_vbatt_pins_input)
+    2600     2600        6     1                 g_vbatt_pins_input
+    2606     2606        8     2         <internal>:(.rodata.cst8)
+    2610     2610       4e     4         ./ra/fsp/src/bsp/mcu/all/bsp_common.o:(.version)
+    2610     2610        4     1                 g_fsp_version
+    2614     2614        6     1                 g_fsp_version_string
+    261a     261a       44     1                 g_fsp_version_build_string
+    265e     265e        0     1         __flash_readonly$$Limit = .
+    265e     265e        0     1 __flash_preinit_array$$
+    265e     265e        0     1         __preinit_array_start = .
+    265e     265e        0     1         __preinit_array_end = .
+    265e     265e        0     1 __flash_init_array$$
+    265e     265e        0     1         __init_array_start = .
+    265e     265e        0     1         __init_array_end = .
+    265e     265e        0     1 __flash_fini_array$$
+    265e     265e        0     1         __fini_array_start = .
+    265e     265e        0     1         __fini_array_end = .
+    265e     265e        0     1 __flash_arm.exidx$$
+    265e     265e        0     1         __exidx_start = .
+    265e     265e        0     1         __exidx_end = .
+    2800     2800        0     1 .flash.endof
+    2800     2800        0     1         __ddsc_FLASH_END = .
+     400      400        0     1 .option_setting_ofs0.startof
+     400      400        0     1         __ddsc_OPTION_SETTING_OFS0_START = .
+     400      400        4     4 __option_setting_ofs0_reg$$
+     400      400        0     1         __option_setting_ofs0_reg$$Base = .
+     400      400        4     4         ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o:(.option_setting_ofs0)
+     400      400        4     1                 g_bsp_cfg_option_setting_ofs0
+     404      404        0     1         __option_setting_ofs0_reg$$Limit = .
+     404      404        0     1 .option_setting_ofs0.endof
+     404      404        0     1         __ddsc_OPTION_SETTING_OFS0_END = .
+     404      404        0     1 .option_setting_ofs1.startof
+     404      404        0     1         __ddsc_OPTION_SETTING_OFS1_START = .
+     404      404        4     4 __option_setting_ofs1_reg$$
+     404      404        0     1         __option_setting_ofs1_reg$$Base = .
+     404      404        4     4         ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o:(.option_setting_ofs1)
+     404      404        4     1                 g_bsp_cfg_option_setting_ofs1
+     408      408        0     1         __option_setting_ofs1_reg$$Limit = .
+     408      408        0     1 .option_setting_ofs1.endof
+     408      408        0     1         __ddsc_OPTION_SETTING_OFS1_END = .
+     408      408        0     1 .option_setting_secmpu.startof
+     408      408        0     1         __ddsc_OPTION_SETTING_SECMPU_START = .
+     408      408        0     1 __option_setting_secmpu_reg$$
+     408      408        0     1         __option_setting_secmpu_reg$$Base = .
+     408      408        0     1         __option_setting_secmpu_reg$$Limit = .
+     408      408        0     1 .option_setting_secmpu.endof
+     408      408        0     1         __ddsc_OPTION_SETTING_SECMPU_END = .
+ 100a150  100a150        0     1 .option_setting_osis.startof
+ 100a150  100a150        0     1         __ddsc_OPTION_SETTING_OSIS_START = .
+ 100a150  100a150        0     1 __option_setting_osis_reg$$
+ 100a150  100a150        0     1         __option_setting_osis_reg$$Base = .
+ 100a150  100a150        0     1         __option_setting_osis_reg$$Limit = .
+ 100a150  100a150        0     1 .option_setting_osis.endof
+ 100a150  100a150        0     1         __ddsc_OPTION_SETTING_OSIS_END = .
+ 100a150  100a150        0     1 PROVIDE( __tls_base = ADDR (__ram_tdata$$))
+ 100a150  100a150        0     1 PROVIDE( __tdata_source = LOADADDR (__ram_tdata$$))
+ 100a150  100a150        0     1 PROVIDE( __tdata_size = SIZEOF (__ram_tdata$$))
+ 100a150  100a150        0     1 PROVIDE( __tbss_offset = ADDR (__ram_tbss$$) - ADDR (__ram_tdata$$))
+ 100a150  100a150        0     1 PROVIDE( __tbss_size = SIZEOF (__ram_tbss$$))
+ 100a150  100a150        0     1 PROVIDE( __arm32_tls_tcb_offset = 8)
+       0        0       49     1 .ARM.attributes
+       0        0       49     1         C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\crt0.o:(.ARM.attributes)
+       0        0     1977     1 .debug_loclists
+       0        0      175     1         ./src/SensorFunctions.o:(.debug_loclists)
+     175      175       9c     1         ./src/hal_entry.o:(.debug_loclists)
+     211      211      736     1         ./ra/fsp/src/r_spi/r_spi.o:(.debug_loclists)
+     947      947      53d     1         ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o:(.debug_loclists)
+     e84      e84      50d     1         ./ra/fsp/src/r_ioport/r_ioport.o:(.debug_loclists)
+    1391     1391      1ff     1         ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o:(.debug_loclists)
+    1590     1590       1d     1         ./ra/fsp/src/bsp/mcu/all/bsp_common.o:(.debug_loclists)
+    15ad     15ad      107     1         ./ra/fsp/src/bsp/mcu/all/bsp_delay.o:(.debug_loclists)
+    16b4     16b4       35     1         ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o:(.debug_loclists)
+    16e9     16e9       55     1         ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o:(.debug_loclists)
+    173e     173e       1e     1         ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o:(.debug_loclists)
+    175c     175c       36     1         ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o:(.debug_loclists)
+    1792     1792       a3     1         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o:(.debug_loclists)
+    1835     1835      142     1         ./Modules/Serial_ASCII/ASCII_numbers.o:(.debug_loclists)
+       0        0     26e4     1 .debug_abbrev
+       0        0       dc     1         ./src/SensorFunctions.o:(.debug_abbrev)
+      dc       dc      2f7     1         ./src/hal_entry.o:(.debug_abbrev)
+     3d3      3d3      10d     1         ./ra_gen/common_data.o:(.debug_abbrev)
+     4e0      4e0      24d     1         ./ra_gen/hal_data.o:(.debug_abbrev)
+     72d      72d       3c     1         ./ra_gen/main.o:(.debug_abbrev)
+     769      769       e6     1         ./ra_gen/pin_data.o:(.debug_abbrev)
+     84f      84f       a8     1         ./ra_gen/vector_data.o:(.debug_abbrev)
+     8f7      8f7      420     1         ./ra/fsp/src/r_spi/r_spi.o:(.debug_abbrev)
+     d17      d17      43e     1         ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o:(.debug_abbrev)
+    1155     1155      346     1         ./ra/fsp/src/r_ioport/r_ioport.o:(.debug_abbrev)
+    149b     149b       a2     1         ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o:(.debug_abbrev)
+    153d     153d      33f     1         ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o:(.debug_abbrev)
+    187c     187c      149     1         ./ra/fsp/src/bsp/mcu/all/bsp_common.o:(.debug_abbrev)
+    19c5     19c5       ad     1         ./ra/fsp/src/bsp/mcu/all/bsp_delay.o:(.debug_abbrev)
+    1a72     1a72      1ff     1         ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o:(.debug_abbrev)
+    1c71     1c71       44     1         ./ra/fsp/src/bsp/mcu/all/bsp_io.o:(.debug_abbrev)
+    1cb5     1cb5      173     1         ./ra/fsp/src/bsp/mcu/all/bsp_irq.o:(.debug_abbrev)
+    1e28     1e28      221     1         ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o:(.debug_abbrev)
+    2049     2049       67     1         ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o:(.debug_abbrev)
+    20b0     20b0      1cf     1         ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o:(.debug_abbrev)
+    227f     227f       a7     1         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o:(.debug_abbrev)
+    2326     2326      1ec     1         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o:(.debug_abbrev)
+    2512     2512       43     1         ./ra/board/ra6m3_ek/board_init.o:(.debug_abbrev)
+    2555     2555       91     1         ./ra/board/ra6m3_ek/board_leds.o:(.debug_abbrev)
+    25e6     25e6       9f     1         ./Modules/Serial_ASCII/ASCII_numbers.o:(.debug_abbrev)
+    2685     2685       5f     1         ./Modules/Scheduler/Scheduler.o:(.debug_abbrev)
+       0        0    257a8     1 .debug_info
+       0        0      371     1         ./src/SensorFunctions.o:(.debug_info)
+     371      371     20d7     1         ./src/hal_entry.o:(.debug_info)
+    2448     2448      be2     1         ./ra_gen/common_data.o:(.debug_info)
+    302a     302a     2edf     1         ./ra_gen/hal_data.o:(.debug_info)
+    5f09     5f09       37     1         ./ra_gen/main.o:(.debug_info)
+    5f40     5f40      49b     1         ./ra_gen/pin_data.o:(.debug_info)
+    63db     63db      5fa     1         ./ra_gen/vector_data.o:(.debug_info)
+    69d5     69d5     61ba     1         ./ra/fsp/src/r_spi/r_spi.o:(.debug_info)
+    cb8f     cb8f     3db7     1         ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o:(.debug_info)
+   10946    10946     5dea     1         ./ra/fsp/src/r_ioport/r_ioport.o:(.debug_info)
+   16730    16730      187     1         ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o:(.debug_info)
+   168b7    168b7     46e1     1         ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o:(.debug_info)
+   1af98    1af98      58a     1         ./ra/fsp/src/bsp/mcu/all/bsp_common.o:(.debug_info)
+   1b522    1b522      104     1         ./ra/fsp/src/bsp/mcu/all/bsp_delay.o:(.debug_info)
+   1b626    1b626      da8     1         ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o:(.debug_info)
+   1c3ce    1c3ce       43     1         ./ra/fsp/src/bsp/mcu/all/bsp_io.o:(.debug_info)
+   1c411    1c411      e8d     1         ./ra/fsp/src/bsp/mcu/all/bsp_irq.o:(.debug_info)
+   1d29e    1d29e     2ebf     1         ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o:(.debug_info)
+   2015d    2015d       5f     1         ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o:(.debug_info)
+   201bc    201bc     46a4     1         ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o:(.debug_info)
+   24860    24860       b1     1         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o:(.debug_info)
+   24911    24911      bde     1         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o:(.debug_info)
+   254ef    254ef       3b     1         ./ra/board/ra6m3_ek/board_init.o:(.debug_info)
+   2552a    2552a       88     1         ./ra/board/ra6m3_ek/board_leds.o:(.debug_info)
+   255b2    255b2      142     1         ./Modules/Serial_ASCII/ASCII_numbers.o:(.debug_info)
+   256f4    256f4       b4     1         ./Modules/Scheduler/Scheduler.o:(.debug_info)
+       0        0      40c     1 .debug_rnglists
+       0        0       26     1         ./src/SensorFunctions.o:(.debug_rnglists)
+      26       26       1e     1         ./src/hal_entry.o:(.debug_rnglists)
+      44       44       83     1         ./ra/fsp/src/r_spi/r_spi.o:(.debug_rnglists)
+      c7       c7      14d     1         ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o:(.debug_rnglists)
+     214      214       8c     1         ./ra/fsp/src/r_ioport/r_ioport.o:(.debug_rnglists)
+     2a0      2a0       9d     1         ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o:(.debug_rnglists)
+     33d      33d       1a     1         ./ra/fsp/src/bsp/mcu/all/bsp_common.o:(.debug_rnglists)
+     357      357       18     1         ./ra/fsp/src/bsp/mcu/all/bsp_delay.o:(.debug_rnglists)
+     36f      36f       17     1         ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o:(.debug_rnglists)
+     386      386       24     1         ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o:(.debug_rnglists)
+     3aa      3aa       1b     1         ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o:(.debug_rnglists)
+     3c5      3c5       17     1         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o:(.debug_rnglists)
+     3dc      3dc       18     1         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o:(.debug_rnglists)
+     3f4      3f4       18     1         ./Modules/Serial_ASCII/ASCII_numbers.o:(.debug_rnglists)
+       0        0     bc68     1 .debug_str_offsets
+       0        0       e0     1         ./src/SensorFunctions.o:(.debug_str_offsets)
+      e0       e0      f40     1         ./src/hal_entry.o:(.debug_str_offsets)
+    1020     1020      8b4     1         ./ra_gen/common_data.o:(.debug_str_offsets)
+    18d4     18d4      f54     1         ./ra_gen/hal_data.o:(.debug_str_offsets)
+    2828     2828       1c     1         ./ra_gen/main.o:(.debug_str_offsets)
+    2844     2844      428     1         ./ra_gen/pin_data.o:(.debug_str_offsets)
+    2c6c     2c6c      59c     1         ./ra_gen/vector_data.o:(.debug_str_offsets)
+    3208     3208     1a7c     1         ./ra/fsp/src/r_spi/r_spi.o:(.debug_str_offsets)
+    4c84     4c84     1160     1         ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o:(.debug_str_offsets)
+    5de4     5de4     1acc     1         ./ra/fsp/src/r_ioport/r_ioport.o:(.debug_str_offsets)
+    78b0     78b0       88     1         ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o:(.debug_str_offsets)
+    7938     7938      ff0     1         ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o:(.debug_str_offsets)
+    8928     8928      45c     1         ./ra/fsp/src/bsp/mcu/all/bsp_common.o:(.debug_str_offsets)
+    8d84     8d84       74     1         ./ra/fsp/src/bsp/mcu/all/bsp_delay.o:(.debug_str_offsets)
+    8df8     8df8      68c     1         ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o:(.debug_str_offsets)
+    9484     9484       24     1         ./ra/fsp/src/bsp/mcu/all/bsp_io.o:(.debug_str_offsets)
+    94a8     94a8      7e0     1         ./ra/fsp/src/bsp/mcu/all/bsp_irq.o:(.debug_str_offsets)
+    9c88     9c88      ba8     1         ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o:(.debug_str_offsets)
+    a830     a830       2c     1         ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o:(.debug_str_offsets)
+    a85c     a85c      f80     1         ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o:(.debug_str_offsets)
+    b7dc     b7dc       3c     1         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o:(.debug_str_offsets)
+    b818     b818      344     1         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o:(.debug_str_offsets)
+    bb5c     bb5c       1c     1         ./ra/board/ra6m3_ek/board_init.o:(.debug_str_offsets)
+    bb78     bb78       3c     1         ./ra/board/ra6m3_ek/board_leds.o:(.debug_str_offsets)
+    bbb4     bbb4       64     1         ./Modules/Serial_ASCII/ASCII_numbers.o:(.debug_str_offsets)
+    bc18     bc18       50     1         ./Modules/Scheduler/Scheduler.o:(.debug_str_offsets)
+       0        0     cc2c     1 .debug_str
+       0        0     cc2c     1         <internal>:(.debug_str)
+       0        0      588     1 .debug_addr
+       0        0       24     1         ./src/SensorFunctions.o:(.debug_addr)
+      24       24       90     1         ./src/hal_entry.o:(.debug_addr)
+      b4       b4       14     1         ./ra_gen/common_data.o:(.debug_addr)
+      c8       c8       2c     1         ./ra_gen/hal_data.o:(.debug_addr)
+      f4       f4        c     1         ./ra_gen/main.o:(.debug_addr)
+     100      100       10     1         ./ra_gen/pin_data.o:(.debug_addr)
+     110      110       10     1         ./ra_gen/vector_data.o:(.debug_addr)
+     120      120      134     1         ./ra/fsp/src/r_spi/r_spi.o:(.debug_addr)
+     254      254       9c     1         ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o:(.debug_addr)
+     2f0      2f0       88     1         ./ra/fsp/src/r_ioport/r_ioport.o:(.debug_addr)
+     378      378       1c     1         ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o:(.debug_addr)
+     394      394       88     1         ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o:(.debug_addr)
+     41c      41c       20     1         ./ra/fsp/src/bsp/mcu/all/bsp_common.o:(.debug_addr)
+     43c      43c       20     1         ./ra/fsp/src/bsp/mcu/all/bsp_delay.o:(.debug_addr)
+     45c      45c       1c     1         ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o:(.debug_addr)
+     478      478        c     1         ./ra/fsp/src/bsp/mcu/all/bsp_io.o:(.debug_addr)
+     484      484       18     1         ./ra/fsp/src/bsp/mcu/all/bsp_irq.o:(.debug_addr)
+     49c      49c       2c     1         ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o:(.debug_addr)
+     4c8      4c8        c     1         ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o:(.debug_addr)
+     4d4      4d4       14     1         ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o:(.debug_addr)
+     4e8      4e8       1c     1         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o:(.debug_addr)
+     504      504       2c     1         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o:(.debug_addr)
+     530      530        c     1         ./ra/board/ra6m3_ek/board_init.o:(.debug_addr)
+     53c      53c       10     1         ./ra/board/ra6m3_ek/board_leds.o:(.debug_addr)
+     54c      54c       10     1         ./Modules/Serial_ASCII/ASCII_numbers.o:(.debug_addr)
+     55c      55c       2c     1         ./Modules/Scheduler/Scheduler.o:(.debug_addr)
+       0        0       29     1 .comment
+       0        0       29     1         <internal>:(.comment)
+       0        0      984     4 .debug_frame
+       0        0       98     4         ./src/SensorFunctions.o:(.debug_frame)
+      98       98       58     4         ./src/hal_entry.o:(.debug_frame)
+      f0       f0       24     4         ./ra_gen/common_data.o:(.debug_frame)
+     114      114       24     4         ./ra_gen/hal_data.o:(.debug_frame)
+     138      138       2c     4         ./ra_gen/main.o:(.debug_frame)
+     164      164      1d4     4         ./ra/fsp/src/r_spi/r_spi.o:(.debug_frame)
+     338      338       ec     4         ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o:(.debug_frame)
+     424      424      158     4         ./ra/fsp/src/r_ioport/r_ioport.o:(.debug_frame)
+     57c      57c      130     4         ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o:(.debug_frame)
+     6ac      6ac       44     4         ./ra/fsp/src/bsp/mcu/all/bsp_common.o:(.debug_frame)
+     6f0      6f0       34     4         ./ra/fsp/src/bsp/mcu/all/bsp_delay.o:(.debug_frame)
+     724      724       44     4         ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o:(.debug_frame)
+     768      768       24     4         ./ra/fsp/src/bsp/mcu/all/bsp_irq.o:(.debug_frame)
+     78c      78c       3c     4         ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o:(.debug_frame)
+     7c8      7c8       2c     4         ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o:(.debug_frame)
+     7f4      7f4       5c     4         ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o:(.debug_frame)
+     850      850       34     4         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o:(.debug_frame)
+     884      884       44     4         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o:(.debug_frame)
+     8c8      8c8       24     4         ./ra/board/ra6m3_ek/board_init.o:(.debug_frame)
+     8ec      8ec       50     4         ./Modules/Serial_ASCII/ASCII_numbers.o:(.debug_frame)
+     93c      93c       24     4         ./Modules/Scheduler/Scheduler.o:(.debug_frame)
+     960      960       24     4         C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(libc_picolib_machine_arm_read_tp.S.o):(.debug_frame)
+       0        0     3bbe     1 .debug_line
+       0        0      294     1         ./src/SensorFunctions.o:(.debug_line)
+     294      294      38e     1         ./src/hal_entry.o:(.debug_line)
+     622      622       f8     1         ./ra_gen/common_data.o:(.debug_line)
+     71a      71a      164     1         ./ra_gen/hal_data.o:(.debug_line)
+     87e      87e       71     1         ./ra_gen/main.o:(.debug_line)
+     8ef      8ef       bc     1         ./ra_gen/pin_data.o:(.debug_line)
+     9ab      9ab       9f     1         ./ra_gen/vector_data.o:(.debug_line)
+     a4a      a4a      e6f     1         ./ra/fsp/src/r_spi/r_spi.o:(.debug_line)
+    18b9     18b9      787     1         ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o:(.debug_line)
+    2040     2040      5bb     1         ./ra/fsp/src/r_ioport/r_ioport.o:(.debug_line)
+    25fb     25fb       a7     1         ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o:(.debug_line)
+    26a2     26a2      5fc     1         ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o:(.debug_line)
+    2c9e     2c9e      10e     1         ./ra/fsp/src/bsp/mcu/all/bsp_common.o:(.debug_line)
+    2dac     2dac      14c     1         ./ra/fsp/src/bsp/mcu/all/bsp_delay.o:(.debug_line)
+    2ef8     2ef8      139     1         ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o:(.debug_line)
+    3031     3031       8e     1         ./ra/fsp/src/bsp/mcu/all/bsp_io.o:(.debug_line)
+    30bf     30bf      106     1         ./ra/fsp/src/bsp/mcu/all/bsp_irq.o:(.debug_line)
+    31c5     31c5      128     1         ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o:(.debug_line)
+    32ed     32ed       b3     1         ./ra/fsp/src/bsp/mcu/all/bsp_sbrk.o:(.debug_line)
+    33a0     33a0      215     1         ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o:(.debug_line)
+    35b5     35b5       bf     1         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o:(.debug_line)
+    3674     3674      1c6     1         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o:(.debug_line)
+    383a     383a       6e     1         ./ra/board/ra6m3_ek/board_init.o:(.debug_line)
+    38a8     38a8       a7     1         ./ra/board/ra6m3_ek/board_leds.o:(.debug_line)
+    394f     394f      17f     1         ./Modules/Serial_ASCII/ASCII_numbers.o:(.debug_line)
+    3ace     3ace       f0     1         ./Modules/Scheduler/Scheduler.o:(.debug_line)
+       0        0      cb8     1 .debug_line_str
+       0        0      cb8     1         <internal>:(.debug_line_str)
+       0        0     1560     4 .symtab
+       0        0     1560     4         <internal>:(.symtab)
+       0        0      4bd     1 .shstrtab
+       0        0      4bd     1         <internal>:(.shstrtab)
+       0        0     14f7     1 .strtab
+       0        0     14f7     1         <internal>:(.strtab)
+
+Cross Reference Table
+
+Symbol                                            File
+memcpy                                            C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(memcpy.c.o)
+                                                  C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\crt0.o
+memset                                            C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(memset.c.o)
+                                                  C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\crt0.o
+                                                  C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(bzero.c.o)
+_set_tls                                          C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(libc_picolib_machine_arm_set_tls.c.o)
+                                                  C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\crt0.o
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+main                                              ./ra_gen/main.o
+                                                  C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\crt0.o
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+__tls_base                                        fsp_gen.lld:427
+                                                  C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\crt0.o
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+InitSensor                                        ./src/SensorFunctions.o
+                                                  ./src/hal_entry.o
+InitSensorInt32                                   ./src/SensorFunctions.o
+                                                  ./src/hal_entry.o
+InitSeSensor                                      ./src/SensorFunctions.o
+                                                  ./src/hal_entry.o
+AddSensorUint16Value                              ./src/SensorFunctions.o
+                                                  ./src/hal_entry.o
+AddSensorInt16Value                               ./src/SensorFunctions.o
+                                                  ./src/hal_entry.o
+AddSensorInt32Value                               ./src/SensorFunctions.o
+                                                  ./src/hal_entry.o
+hal_entry                                         ./src/hal_entry.o
+                                                  ./ra_gen/main.o
+SystemCoreClock                                   ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+                                                  ./src/hal_entry.o
+                                                  ./ra/fsp/src/r_spi/r_spi.o
+                                                  ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+                                                  ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+g_i2c0_ctrl                                       ./ra_gen/hal_data.o
+                                                  ./src/hal_entry.o
+g_i2c0_cfg                                        ./ra_gen/hal_data.o
+                                                  ./src/hal_entry.o
+R_SCI_I2C_Open                                    ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o
+                                                  ./src/hal_entry.o
+err                                               ./src/hal_entry.o
+g_spi0_cfg                                        ./ra_gen/hal_data.o
+                                                  ./src/hal_entry.o
+dlhr_spi0_cfg                                     ./src/hal_entry.o
+bar_spi0_cfg                                      ./src/hal_entry.o
+initValues0Int32                                  ./src/hal_entry.o
+pressureSensor1                                   ./src/hal_entry.o
+pressureSensor2                                   ./src/hal_entry.o
+pressureSensor3                                   ./src/hal_entry.o
+pressureSensorBarometer                           ./src/hal_entry.o
+initSeValues0                                     ./src/hal_entry.o
+initValues0                                       ./src/hal_entry.o
+temperatureSensor                                 ./src/hal_entry.o
+humiditySensor                                    ./src/hal_entry.o
+twentyfive_mS_Flag                                ./Modules/Scheduler/Scheduler.o
+                                                  ./src/hal_entry.o
+hundred_mS_Flag                                   ./Modules/Scheduler/Scheduler.o
+                                                  ./src/hal_entry.o
+one_S_Flag                                        ./Modules/Scheduler/Scheduler.o
+                                                  ./src/hal_entry.o
+g_spi0_ctrl                                       ./ra_gen/hal_data.o
+                                                  ./src/hal_entry.o
+ten_mS_Flag                                       ./Modules/Scheduler/Scheduler.o
+                                                  ./src/hal_entry.o
+getTempHumState                                   ./src/hal_entry.o
+sensorRegisters                                   ./src/hal_entry.o
+currentTempF                                      ./src/hal_entry.o
+currentHum                                        ./src/hal_entry.o
+R_SPI_Close                                       ./ra/fsp/src/r_spi/r_spi.o
+                                                  ./src/hal_entry.o
+status                                            ./src/hal_entry.o
+R_SPI_Open                                        ./ra/fsp/src/r_spi/r_spi.o
+                                                  ./src/hal_entry.o
+R_BSP_SoftwareDelay                               ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+                                                  ./src/hal_entry.o
+                                                  ./ra/fsp/src/r_ioport/r_ioport.o
+                                                  ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+spiReadSensorData                                 ./src/hal_entry.o
+spiCmdGetBarometricPressure                       ./src/hal_entry.o
+R_SPI_WriteRead                                   ./ra/fsp/src/r_spi/r_spi.o
+                                                  ./src/hal_entry.o
+bar_convert                                       ./src/hal_entry.o
+cmdRead                                           ./src/hal_entry.o
+R_SCI_I2C_Write                                   ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o
+                                                  ./src/hal_entry.o
+spiCmdStartSingle                                 ./src/hal_entry.o
+R_SPI_Write                                       ./ra/fsp/src/r_spi/r_spi.o
+                                                  ./src/hal_entry.o
+R_SCI_I2C_Read                                    ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o
+                                                  ./src/hal_entry.o
+spiCmdReadValue                                   ./src/hal_entry.o
+R_BSP_WarmStart                                   ./src/hal_entry.o
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+g_ioport_ctrl                                     ./ra_gen/common_data.o
+                                                  ./src/hal_entry.o
+g_bsp_pin_cfg                                     ./ra_gen/pin_data.o
+                                                  ./src/hal_entry.o
+                                                  ./ra_gen/common_data.o
+R_IOPORT_Open                                     ./ra/fsp/src/r_ioport/r_ioport.o
+                                                  ./src/hal_entry.o
+spi_callback                                      ./src/hal_entry.o
+                                                  ./ra_gen/hal_data.o
+sci_i2c_master_callback                           ./src/hal_entry.o
+                                                  ./ra_gen/hal_data.o
+i2cBusy                                           ./src/hal_entry.o
+g_spi0_ext_cfg                                    ./ra_gen/hal_data.o
+g_i2c0_cfg_extend                                 ./ra_gen/hal_data.o
+g_bsp_pin_cfg_data                                ./ra_gen/pin_data.o
+g_vector_table                                    ./ra_gen/vector_data.o
+sci_i2c_txi_isr                                   ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o
+                                                  ./ra_gen/vector_data.o
+sci_i2c_tei_isr                                   ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o
+                                                  ./ra_gen/vector_data.o
+spi_rxi_isr                                       ./ra/fsp/src/r_spi/r_spi.o
+                                                  ./ra_gen/vector_data.o
+spi_txi_isr                                       ./ra/fsp/src/r_spi/r_spi.o
+                                                  ./ra_gen/vector_data.o
+spi_tei_isr                                       ./ra/fsp/src/r_spi/r_spi.o
+                                                  ./ra_gen/vector_data.o
+spi_eri_isr                                       ./ra/fsp/src/r_spi/r_spi.o
+                                                  ./ra_gen/vector_data.o
+g_interrupt_event_link_select                     ./ra_gen/vector_data.o
+                                                  ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+gp_renesas_isr_context                            ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+                                                  ./ra/fsp/src/r_spi/r_spi.o
+                                                  ./ra/fsp/src/r_sci_i2c/r_sci_i2c.o
+g_protect_pfswe_counter                           ./ra/fsp/src/bsp/mcu/all/bsp_io.o
+                                                  ./ra/fsp/src/r_ioport/r_ioport.o
+R_BSP_RegisterProtectDisable                      ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+                                                  ./ra/fsp/src/r_ioport/r_ioport.o
+                                                  ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+                                                  ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o
+R_BSP_RegisterProtectEnable                       ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+                                                  ./ra/fsp/src/r_ioport/r_ioport.o
+                                                  ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+                                                  ./ra/fsp/src/bsp/mcu/all/bsp_sdram.o
+g_init_info                                       ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+__sdram_zero$$Base                                fsp_gen.lld:196
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__sdram_zero$$Limit                               fsp_gen.lld:199
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__ram_zero$$Base                                  fsp_gen.lld:234
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__ram_zero$$Limit                                 fsp_gen.lld:238
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__ram_tbss$$Base                                  fsp_gen.lld:252
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__ram_tbss$$Limit                                 fsp_gen.lld:257
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__sdram_from_qspi_flash$$Base                     fsp_gen.lld:35
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__sdram_from_qspi_flash$$Limit                    fsp_gen.lld:40
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__sdram_from_qspi_flash$$Load                     fsp_gen.lld:35
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__sdram_from_data_flash$$Base                     fsp_gen.lld:98
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__sdram_from_data_flash$$Limit                    fsp_gen.lld:103
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__sdram_from_data_flash$$Load                     fsp_gen.lld:98
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__sdram_from_flash$$Base                          fsp_gen.lld:178
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__sdram_from_flash$$Limit                         fsp_gen.lld:183
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__sdram_from_flash$$Load                          fsp_gen.lld:178
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__ram_from_qspi_flash$$Base                       fsp_gen.lld:58
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__ram_from_qspi_flash$$Limit                      fsp_gen.lld:63
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__ram_from_qspi_flash$$Load                       fsp_gen.lld:58
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__ram_from_data_flash$$Base                       fsp_gen.lld:110
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__ram_from_data_flash$$Limit                      fsp_gen.lld:115
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__ram_from_data_flash$$Load                       fsp_gen.lld:110
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__ram_from_flash$$Base                            fsp_gen.lld:211
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__ram_from_flash$$Limit                           fsp_gen.lld:218
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__ram_from_flash$$Load                            fsp_gen.lld:211
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__ram_tdata$$Base                                 fsp_gen.lld:243
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__ram_tdata$$Limit                                fsp_gen.lld:247
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+__ram_tdata$$Load                                 fsp_gen.lld:243
+                                                  ./ra/fsp/src/bsp/mcu/ra6m3/bsp_linker.o
+SystemCoreClockUpdate                             ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+bsp_clock_init                                    ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+R_BSP_SubClockStabilizeWaitAfterReset             ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+R_BSP_Init_RTC                                    ./ra/fsp/src/bsp/mcu/all/bsp_clocks.o
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+bsp_init                                          ./ra/board/ra6m3_ek/board_init.o
+                                                  ./ra/fsp/src/bsp/mcu/all/bsp_common.o
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+bsp_prv_software_delay_loop                       ./ra/fsp/src/bsp/mcu/all/bsp_delay.o
+g_bsp_group_irq_sources                           ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+NMI_Handler                                       ./ra/fsp/src/bsp/mcu/all/bsp_group_irq.o
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+bsp_irq_cfg                                       ./ra/fsp/src/bsp/mcu/all/bsp_irq.o
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+g_protect_counters                                ./ra/fsp/src/bsp/mcu/all/bsp_register_protection.o
+Reset_Handler                                     ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+SystemInit                                        ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+Default_Handler                                   ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+g_main_stack                                      ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+__Vectors                                         ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+HardFault_Handler                                 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+MemManage_Handler                                 ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+BusFault_Handler                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+UsageFault_Handler                                ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+SecureFault_Handler                               ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+SVC_Handler                                       ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+DebugMon_Handler                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+PendSV_Handler                                    ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+SysTick_Handler                                   ./Modules/Scheduler/Scheduler.o
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/startup.o
+__aeabi_memclr4                                   C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(bzero.c.o)
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+__aeabi_memcpy4                                   C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(memcpy.c.o)
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+_init_tls                                         C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(libc_picolib_inittls.c.o)
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+__init_array_start                                fsp_gen.lld:315
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+__init_array_end                                  fsp_gen.lld:318
+                                                  ./ra/fsp/src/bsp/cmsis/Device/RENESAS/Source/system.o
+ten_mS_Counter                                    ./Modules/Scheduler/Scheduler.o
+twentyfive_mS_Counter                             ./Modules/Scheduler/Scheduler.o
+hundred_mS_Counter                                ./Modules/Scheduler/Scheduler.o
+one_S_Counter                                     ./Modules/Scheduler/Scheduler.o
+bzero                                             C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(bzero.c.o)
+__aeabi_memclr8                                   C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(bzero.c.o)
+__aeabi_memclr                                    C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(bzero.c.o)
+                                                  C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(libc_picolib_inittls.c.o)
+__aeabi_memcpy8                                   C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(memcpy.c.o)
+__aeabi_memcpy                                    C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(memcpy.c.o)
+                                                  C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(libc_picolib_inittls.c.o)
+__tdata_source                                    fsp_gen.lld:428
+                                                  C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(libc_picolib_inittls.c.o)
+__tdata_size                                      fsp_gen.lld:429
+                                                  C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(libc_picolib_inittls.c.o)
+__tbss_offset                                     fsp_gen.lld:430
+                                                  C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(libc_picolib_inittls.c.o)
+__tbss_size                                       fsp_gen.lld:431
+                                                  C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(libc_picolib_inittls.c.o)
+__arm32_tls_tcb_offset                            fsp_gen.lld:432
+                                                  C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(libc_picolib_machine_arm_set_tls.c.o)
+__tls                                             C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(libc_picolib_machine_arm_tls.c.o)
+                                                  C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(libc_picolib_machine_arm_set_tls.c.o)
+                                                  C:\Renesas\e2_studio_25_10\toolchains\llvm_arm\ATfE-21.1.1-Windows-x86_64\bin\..\lib\clang-runtimes/arm-none-eabi/armv7m_hard_fpv4_sp_d16_exn_rtti_unaligned_size\lib\libc.a(libc_picolib_machine_arm_read_tp.S.o)
